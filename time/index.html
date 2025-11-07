@@ -1,0 +1,2671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicSolve - Community Issues Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    :root {
+        /* Universal Colors for Perfect Light & Dark Mode Visibility */
+        --color-saffron: #FF9933;
+        --color-white: #FFFFFF;
+        --color-green: #138808;
+        --color-navy: #1e293b;
+        --color-gold: #FFD700;
+        
+        /* Light Mode Colors */
+        --bg-primary: #f8fafc;
+        --bg-secondary: #ffffff;
+        --text-primary: #1e293b;
+        --text-secondary: #64748b;
+        --border-color: #e2e8f0;
+        --glass-bg: rgba(255, 255, 255, 0.8);
+        --glass-border: rgba(30, 41, 59, 0.15);
+        
+        /* Enhanced Variations */
+        --saffron-light: #FFA900;
+        --green-light: #1E8A43;
+        
+        /* Gradients */
+        --gradient-primary: linear-gradient(135deg, var(--color-saffron) 0%, var(--saffron-light) 100%);
+        --gradient-secondary: linear-gradient(135deg, var(--color-green) 0%, var(--green-light) 100%);
+        --gradient-accent: linear-gradient(135deg, var(--color-gold) 0%, #FFED4A 100%);
+        --gradient-hero: linear-gradient(135deg, var(--color-saffron) 0%, var(--color-white) 50%, var(--color-green) 100%);
+        
+        /* Shadows */
+        --shadow-sm: 0 1px 2px 0 rgba(30, 41, 59, 0.15);
+        --shadow-md: 0 4px 6px -1px rgba(30, 41, 59, 0.2);
+        --shadow-lg: 0 10px 15px -3px rgba(30, 41, 59, 0.25);
+        --shadow-xl: 0 20px 25px -5px rgba(30, 41, 59, 0.3);
+        --shadow-glow: 0 0 0 3px rgba(255, 153, 51, 0.3);
+        
+        /* Typography */
+        --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
+        --font-display: 'Poppins', 'Inter', system-ui, sans-serif;
+        
+        /* Spacing */
+        --space-xs: 0.3rem;
+        --space-sm: 0.6rem;
+        --space-md: 1rem;
+        --space-lg: 1.6rem;
+        --space-xl: 2rem;
+        --space-2xl: 2.8rem;
+        
+        /* Border Radius */
+        --radius-sm: 0.4rem;
+        --radius-md: 0.6rem;
+        --radius-lg: 0.8rem;
+        --radius-xl: 1rem;
+        --radius-2xl: 1.6rem;
+        --radius-full: 9999px;
+        
+        /* Animations */
+        --ease-out: cubic-bezier(0, 0, 0.2, 1);
+        --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        --duration-fast: 150ms;
+        --duration-normal: 250ms;
+        --duration-slow: 400ms;
+    }
+
+    /* Dark Mode */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --glass-bg: rgba(0, 0, 0, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+    }
+
+    [data-theme="dark"] {
+        --bg-primary: #0f172a;
+        --bg-secondary: #1e293b;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --border-color: #334155;
+        --glass-bg: rgba(0, 0, 0, 0.4);
+        --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html { 
+        scroll-behavior: smooth; 
+    }
+
+    body {
+        font-family: var(--font-primary);
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.6;
+        font-size: 0.9rem;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+        min-height: 100vh;
+        transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 var(--space-lg);
+    }
+
+    /* Enhanced Header with Navigation */
+    .header {
+        background: var(--glass-bg);
+        backdrop-filter: blur(25px);
+        border-bottom: 1px solid var(--glass-border);
+        padding: var(--space-lg) 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        transition: all var(--duration-normal) var(--ease-out);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .header.scrolled {
+        background: var(--bg-secondary);
+        box-shadow: var(--shadow-md);
+        border-bottom-color: var(--border-color);
+    }
+
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    /* Logo */
+    .logo {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        transition: transform var(--duration-normal) var(--ease-bounce);
+        cursor: pointer;
+    }
+
+    .logo:hover {
+        transform: scale(1.05);
+    }
+
+    .logo i {
+        font-size: 1.6rem;
+        color: var(--color-saffron);
+        animation: pulse 3s ease-in-out infinite;
+    }
+
+    .logo span {
+        color: var(--text-primary);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    /* Navigation */
+    .nav-buttons {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+    }
+
+    .nav-btn {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-full);
+        padding: var(--space-sm) var(--space-lg);
+        color: var(--text-primary);
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all var(--duration-normal) var(--ease-out);
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        text-decoration: none;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .nav-btn.active {
+        background: var(--gradient-primary);
+        color: white;
+        border-color: transparent;
+        box-shadow: var(--shadow-glow);
+    }
+
+    .nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--color-saffron);
+    }
+
+    .nav-btn.active:hover {
+        box-shadow: var(--shadow-glow);
+    }
+
+    .search-container {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .search-container i {
+        position: absolute;
+        left: var(--space-md);
+        color: var(--text-secondary);
+        z-index: 1;
+    }
+
+    .search-container input {
+        width: 250px;
+        padding: var(--space-sm) var(--space-lg) var(--space-sm) 2.5rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-full);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        transition: all var(--duration-normal) var(--ease-out);
+        font-size: 0.85rem;
+    }
+
+    .search-container input::placeholder {
+        color: var(--text-secondary);
+    }
+
+    .search-container input:focus {
+        outline: none;
+        border-color: var(--color-saffron);
+        box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+        width: 300px;
+    }
+
+    /* Main Content */
+    .main-content {
+        padding: var(--space-xl) 0;
+        min-height: calc(100vh - 100px);
+    }
+
+    /* View Toggle */
+    .view-section {
+        display: none;
+    }
+
+    .view-section.active {
+        display: block;
+    }
+
+    /* Report Form Styles - Increased by 10% */
+    .form-container {
+        width: 100%;
+        max-width: 792px; /* Increased from 720px (10% increase) */
+        margin: 0 auto;
+    }
+
+    .glass-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-2xl);
+        padding: calc(var(--space-2xl) * 1.1); /* Increased by 10% */
+        box-shadow: var(--shadow-xl);
+        transition: all var(--duration-normal) var(--ease-out);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-xl);
+        border-color: var(--color-saffron);
+    }
+
+    .form-header {
+        text-align: center;
+        margin-bottom: var(--space-xl);
+    }
+
+    .form-title {
+        font-family: var(--font-display);
+        font-size: 1.76rem; /* Increased from 1.6rem (10% increase) */
+        font-weight: 800;
+        background: var(--gradient-primary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: var(--space-md);
+        letter-spacing: -0.025em;
+    }
+
+    .form-subtitle {
+        color: var(--text-secondary);
+        font-size: 1.1rem; /* Increased from 1rem (10% increase) */
+        font-weight: 500;
+        max-width: 528px; /* Increased from 480px (10% increase) */
+        margin: 0 auto;
+        line-height: 1.5;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+        margin-bottom: var(--space-xl);
+    }
+
+    .progress-steps {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        margin-bottom: var(--space-lg);
+        padding: 0 var(--space-md);
+    }
+
+    .progress-steps::before {
+        content: '';
+        position: absolute;
+        top: 0.9rem;
+        left: 1.6rem;
+        right: 1.6rem;
+        height: 2.4px;
+        background: var(--border-color);
+        border-radius: 2px;
+        z-index: 1;
+    }
+
+    .progress-bar {
+        position: absolute;
+        top: 0.9rem;
+        left: 1.6rem;
+        height: 2.4px;
+        background: var(--gradient-primary);
+        border-radius: 2px;
+        z-index: 2;
+        transition: width var(--duration-slow) var(--ease-out);
+        box-shadow: 0 0 8px rgba(255, 153, 51, 0.5);
+    }
+
+    .progress-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        padding: calc(var(--space-md) * 1.1); /* Increased by 10% */
+        border-radius: var(--radius-lg);
+        z-index: 3;
+        position: relative;
+        min-width: 88px; /* Increased from 80px (10% increase) */
+        transition: all var(--duration-normal) var(--ease-bounce);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .progress-step.active {
+        border-color: var(--color-saffron);
+        transform: scale(1.05);
+        box-shadow: var(--shadow-glow);
+    }
+
+    .progress-step.completed {
+        border-color: var(--color-green);
+        background: var(--bg-secondary);
+        transform: scale(1.02);
+    }
+
+    .step-circle {
+        width: 1.98rem; /* Increased from 1.8rem (10% increase) */
+        height: 1.98rem;
+        border-radius: 50%;
+        background: var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.88rem; /* Increased from 0.8rem (10% increase) */
+        margin-bottom: var(--space-sm);
+        transition: all var(--duration-normal) var(--ease-bounce);
+        color: var(--text-primary);
+    }
+
+    .step-circle.active {
+        background: var(--gradient-primary);
+        color: white;
+        box-shadow: 0 0 12px rgba(255, 153, 51, 0.4);
+        transform: scale(1.1);
+    }
+
+    .step-circle.completed {
+        background: var(--gradient-secondary);
+        color: white;
+        box-shadow: 0 0 12px rgba(19, 136, 8, 0.4);
+    }
+
+    .step-label {
+        font-size: 0.66rem; /* Increased from 0.6rem (10% increase) */
+        font-weight: 600;
+        color: var(--text-primary);
+        text-align: center;
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.8;
+    }
+
+    /* Form Steps */
+    .form-step {
+        display: none;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .form-step.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Form Groups */
+    .form-group {
+        margin-bottom: var(--space-xl);
+        position: relative;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: var(--space-md);
+        font-family: var(--font-display);
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .form-group.required label::after {
+        content: '*';
+        color: var(--color-saffron);
+        margin-left: var(--space-xs);
+        font-size: 0.8rem;
+    }
+
+    /* Category Grid - Force Traffic Signal to Next Row */
+    .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr); /* Force 4 columns per row */
+        gap: var(--space-md);
+        margin-bottom: var(--space-lg);
+    }
+
+    .category-option {
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius-xl);
+        padding: calc(var(--space-lg) * 1.1) var(--space-md); /* Increased by 10% */
+        cursor: pointer;
+        transition: all var(--duration-normal) var(--ease-bounce);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        min-height: 106px; /* Increased from 96px (10% increase) */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .category-option::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--gradient-primary);
+        opacity: 0;
+        transition: opacity var(--duration-normal) var(--ease-out);
+        z-index: -1;
+    }
+
+    .category-option:hover::before,
+    .category-option.selected::before {
+        opacity: 1;
+    }
+
+    .category-option:hover,
+    .category-option.selected {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.4);
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-glow);
+    }
+
+    .category-option i {
+        font-size: 1.76rem; /* Increased from 1.6rem (10% increase) */
+        margin-bottom: var(--space-sm);
+        display: block;
+        transition: transform var(--duration-normal) var(--ease-bounce);
+        color: var(--text-primary);
+    }
+
+    .category-option:hover i,
+    .category-option.selected i {
+        transform: scale(1.15) rotate(5deg);
+        color: white;
+    }
+
+    .category-option span {
+        font-size: 0.7rem; /* Increased from 0.64rem (10% increase) */
+        font-weight: 600;
+        font-family: var(--font-display);
+        line-height: 1.2;
+        color: var(--text-primary);
+    }
+
+    .category-option:hover span,
+    .category-option.selected span {
+        color: white;
+    }
+
+    /* Form Inputs - Increase by 10% */
+    .form-input,
+    .form-textarea,
+    .form-select {
+        width: 100%;
+        padding: calc(var(--space-lg) * 1.1); /* Increased by 10% */
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        font-family: var(--font-primary);
+        font-size: 0.99rem; /* Increased from 0.9rem (10% increase) */
+        color: var(--text-primary);
+        transition: all var(--duration-normal) var(--ease-out);
+        font-weight: 500;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+        color: var(--text-secondary);
+        opacity: 0.6;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+        outline: none;
+        border-color: var(--color-saffron);
+        box-shadow: var(--shadow-glow);
+        transform: translateY(-1.6px);
+    }
+
+    .form-textarea {
+        min-height: 106px; /* Increased from 96px (10% increase) */
+        resize: vertical;
+    }
+
+    /* Severity/Priority Grid */
+    .severity-priority-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xl);
+        margin-bottom: var(--space-lg);
+    }
+
+    .severity-options,
+    .priority-options {
+        display: flex;
+        gap: var(--space-md);
+        flex-wrap: wrap;
+    }
+
+    .severity-option,
+    .priority-option {
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: var(--space-md) var(--space-lg);
+        cursor: pointer;
+        transition: all var(--duration-fast) var(--ease-bounce);
+        font-weight: 600;
+        font-size: 0.7rem;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .severity-option.high::before {
+        background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    }
+
+    .severity-option.medium::before {
+        background: var(--gradient-accent);
+    }
+
+    .severity-option.low::before {
+        background: var(--gradient-secondary);
+    }
+
+    .priority-option.urgent::before {
+        background: linear-gradient(135deg, #dc2626 0%, var(--color-saffron) 100%);
+    }
+
+    .priority-option.normal::before {
+        background: var(--gradient-primary);
+    }
+
+    .severity-option::before,
+    .priority-option::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity var(--duration-normal) var(--ease-out);
+        z-index: -1;
+    }
+
+    .severity-option:hover::before,
+    .severity-option.selected::before,
+    .priority-option:hover::before,
+    .priority-option.selected::before {
+        opacity: 1;
+    }
+
+    .severity-option:hover,
+    .severity-option.selected,
+    .priority-option:hover,
+    .priority-option.selected {
+        color: white;
+        border-color: transparent;
+        transform: translateY(-2.4px);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Upload Area - Increase by 10% */
+    .upload-area {
+        border: 2px dashed var(--border-color);
+        border-radius: var(--radius-xl);
+        padding: calc(var(--space-2xl) * 1.1); /* Increased by 10% */
+        text-align: center;
+        cursor: pointer;
+        transition: all var(--duration-normal) var(--ease-out);
+        background: var(--bg-secondary);
+        position: relative;
+        overflow: hidden;
+        min-height: 141px; /* Increased from 128px (10% increase) */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .upload-area:hover {
+        border-color: var(--color-green);
+        transform: scale(1.02);
+        color: var(--color-green);
+    }
+
+    .upload-area.has-file {
+        border-color: var(--color-green);
+        background: var(--bg-secondary);
+        color: var(--color-green);
+    }
+
+    .upload-icon {
+        font-size: 2.2rem; /* Increased from 2rem (10% increase) */
+        margin-bottom: var(--space-md);
+        color: var(--text-secondary);
+        opacity: 0.6;
+        transition: all var(--duration-normal) var(--ease-bounce);
+    }
+
+    .upload-area:hover .upload-icon,
+    .upload-area.has-file .upload-icon {
+        color: var(--color-green);
+        opacity: 1;
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .upload-text {
+        font-size: 0.99rem; /* Increased from 0.9rem (10% increase) */
+        font-weight: 600;
+        margin-bottom: var(--space-sm);
+        color: var(--text-primary);
+    }
+
+    .upload-subtext {
+        font-size: 0.88rem; /* Increased from 0.8rem (10% increase) */
+        opacity: 0.7;
+        color: var(--text-secondary);
+    }
+
+    .image-preview {
+        max-width: 176px; /* Increased from 160px (10% increase) */
+        max-height: 176px;
+        border-radius: var(--radius-lg);
+        margin: var(--space-md) 0;
+        box-shadow: var(--shadow-md);
+    }
+
+    /* Location Group */
+    .location-group {
+        display: flex;
+        gap: var(--space-md);
+        align-items: stretch;
+    }
+
+    .location-group .form-input {
+        flex: 1;
+    }
+
+    .gps-button {
+        background: var(--gradient-primary);
+        border: none;
+        border-radius: var(--radius-lg);
+        padding: var(--space-lg) var(--space-xl);
+        color: white;
+        cursor: pointer;
+        transition: all var(--duration-normal) var(--ease-bounce);
+        font-size: 1rem;
+        min-width: 56px;
+        box-shadow: var(--shadow-md);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gps-button:hover {
+        transform: translateY(-2.4px) scale(1.05);
+        box-shadow: var(--shadow-glow);
+    }
+
+    .gps-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-lg);
+        margin-bottom: var(--space-lg);
+    }
+
+    /* Buttons */
+    .btn {
+        font-family: var(--font-display);
+        border: none;
+        border-radius: var(--radius-full);
+        padding: var(--space-lg) var(--space-2xl);
+        font-weight: 700;
+        cursor: pointer;
+        transition: all var(--duration-normal) var(--ease-out);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        min-width: 128px;
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary {
+        background: var(--gradient-primary);
+        color: white;
+    }
+
+    .btn-secondary {
+        background: var(--bg-secondary);
+        border: 2px solid var(--border-color);
+        color: var(--text-primary);
+    }
+
+    .btn-success {
+        background: var(--gradient-secondary);
+        color: white;
+    }
+
+    .btn:hover {
+        transform: translateY(-3.2px) scale(1.02);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-block {
+        width: 100%;
+    }
+
+    /* Form Actions */
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-lg);
+        margin-top: var(--space-2xl);
+    }
+
+    .form-actions .btn {
+        flex: 1;
+        min-width: 112px;
+    }
+
+    /* Review Section */
+    .review-section {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-xl);
+        padding: var(--space-xl);
+        margin-bottom: var(--space-lg);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .review-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: var(--space-md) 0;
+        border-bottom: 1px solid var(--border-color);
+        gap: var(--space-lg);
+    }
+
+    .review-item:last-child {
+        border-bottom: none;
+    }
+
+    .review-label {
+        font-weight: 600;
+        font-family: var(--font-display);
+        color: var(--text-primary);
+        min-width: 96px;
+        font-size: 0.7rem;
+    }
+
+    .review-value {
+        flex: 1;
+        color: var(--text-primary);
+        font-size: 0.7rem;
+        opacity: 0.9;
+    }
+
+    /* Checkbox */
+    input[type="checkbox"] {
+        width: auto;
+        margin-right: var(--space-sm);
+        transform: scale(1.04);
+        accent-color: var(--color-saffron);
+        transition: transform var(--duration-fast) var(--ease-bounce);
+    }
+
+    input[type="checkbox"]:hover {
+        transform: scale(1.12);
+    }
+
+    /* Character Counter */
+    .char-counter {
+        text-align: right;
+        font-size: 0.6rem;
+        opacity: 0.7;
+        margin-top: var(--space-sm);
+        color: var(--text-secondary);
+        transition: color var(--duration-fast) var(--ease-out);
+    }
+
+    .char-counter.warning {
+        color: var(--color-saffron);
+        font-weight: 600;
+    }
+
+    .char-counter.error {
+        color: #dc2626;
+        font-weight: 700;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+    }
+
+    /* Dashboard Styles */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: var(--space-lg);
+        margin-bottom: var(--space-2xl);
+    }
+
+    .stat-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-2xl);
+        padding: var(--space-xl);
+        display: flex;
+        align-items: center;
+        gap: var(--space-lg);
+        transition: all var(--duration-normal) var(--ease-out);
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient-primary);
+    }
+
+    .stat-card:nth-child(2)::before {
+        background: var(--gradient-secondary);
+    }
+
+    .stat-card:nth-child(3)::before {
+        background: linear-gradient(135deg, #8B5CF6, #A855F7);
+    }
+
+    .stat-card:nth-child(4)::before {
+        background: linear-gradient(135deg, #EF4444, #DC2626);
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        background: var(--gradient-primary);
+        color: white;
+        flex-shrink: 0;
+    }
+
+    .stat-card:nth-child(2) .stat-icon {
+        background: var(--gradient-secondary);
+    }
+
+    .stat-card:nth-child(3) .stat-icon {
+        background: linear-gradient(135deg, #8B5CF6, #A855F7);
+    }
+
+    .stat-card:nth-child(4) .stat-icon {
+        background: linear-gradient(135deg, #EF4444, #DC2626);
+    }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: var(--space-xs);
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    /* Issues Section */
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-xl);
+    }
+
+    .section-header h2 {
+        font-size: 1.6rem;
+        color: var(--text-primary);
+        font-family: var(--font-display);
+    }
+
+    .filters {
+        display: flex;
+        gap: var(--space-md);
+    }
+
+    .filter-select {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
+        padding: var(--space-sm) var(--space-md);
+        color: var(--text-primary);
+        min-width: 140px;
+        font-size: 0.85rem;
+        transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .filter-select:focus {
+        outline: none;
+        border-color: var(--color-saffron);
+        box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
+    }
+
+    /* Issues Grid */
+    .issues-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: var(--space-lg);
+    }
+
+    .issue-card {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-2xl);
+        padding: var(--space-lg);
+        transition: all var(--duration-normal) var(--ease-out);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .issue-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--gradient-primary);
+    }
+
+    .issue-card.priority-high::before {
+        background: linear-gradient(135deg, #EF4444, #DC2626);
+    }
+
+    .issue-card.priority-urgent::before {
+        background: linear-gradient(135deg, #DC2626, #B91C1C);
+    }
+
+    .issue-card.priority-medium::before {
+        background: var(--gradient-secondary);
+    }
+
+    .issue-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .issue-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: var(--space-md);
+    }
+
+    .issue-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: var(--space-xs);
+    }
+
+    .issue-category {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-xs);
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius-full);
+        font-size: 0.7rem;
+        font-weight: 500;
+        background: var(--gradient-primary);
+        color: white;
+    }
+
+    .status {
+        display: inline-flex;
+        align-items: center;
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius-full);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .status.open {
+        background: rgba(239, 68, 68, 0.1);
+        color: #EF4444;
+    }
+
+    .status.progress {
+        background: rgba(249, 115, 22, 0.1);
+        color: #F97316;
+    }
+
+    .status.resolved {
+        background: rgba(5, 150, 105, 0.1);
+        color: var(--color-green);
+    }
+
+    .issue-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        margin-bottom: var(--space-md);
+        gap: var(--space-md);
+    }
+
+    .issue-description {
+        color: var(--text-primary);
+        line-height: 1.5;
+        margin-bottom: var(--space-md);
+        font-size: 0.85rem;
+    }
+
+    .issue-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .issue-stats {
+        display: flex;
+        gap: var(--space-md);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+    }
+
+    .issue-stats span {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+    }
+
+    .priority-badge {
+        padding: var(--space-xs) var(--space-sm);
+        border-radius: var(--radius-full);
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .priority-urgent {
+        background: rgba(239, 68, 68, 0.1);
+        color: #EF4444;
+    }
+
+    .priority-high {
+        background: rgba(249, 115, 22, 0.1);
+        color: #F97316;
+    }
+
+    .priority-medium {
+        background: rgba(5, 150, 105, 0.1);
+        color: var(--color-green);
+    }
+
+    .priority-low {
+        background: rgba(107, 114, 128, 0.1);
+        color: #6B7280;
+    }
+
+    /* Toast */
+    .toast {
+        position: fixed;
+        top: var(--space-lg);
+        right: var(--space-lg);
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-xl);
+        padding: var(--space-md) var(--space-lg);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-lg);
+        z-index: 1000;
+        transform: translateX(320px);
+        transition: transform var(--duration-normal) var(--ease-bounce);
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        max-width: 320px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .toast.show {
+        transform: translateX(0);
+    }
+
+    .toast.success {
+        border-left: 3.2px solid var(--color-green);
+    }
+
+    .toast.error {
+        border-left: 3.2px solid var(--color-saffron);
+    }
+
+    .toast i {
+        font-size: 1rem;
+    }
+
+    .toast.success i {
+        color: var(--color-green);
+    }
+
+    .toast.error i {
+        color: var(--color-saffron);
+    }
+
+    /* Scroll to Top */
+    .scroll-top {
+        position: fixed;
+        bottom: var(--space-lg);
+        right: var(--space-lg);
+        background: var(--gradient-primary);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 2.8rem;
+        height: 2.8rem;
+        cursor: pointer;
+        transition: all var(--duration-normal) var(--ease-bounce);
+        opacity: 0;
+        visibility: hidden;
+        z-index: 50;
+        box-shadow: var(--shadow-lg);
+        font-size: 1rem;
+    }
+
+    .scroll-top.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .scroll-top:hover {
+        transform: translateY(-3.2px) scale(1.1);
+        box-shadow: var(--shadow-glow);
+    }
+
+    /* Animations */
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+        0%, 100% { 
+            transform: scale(1); 
+            opacity: 1;
+        }
+        50% { 
+            transform: scale(1.05); 
+            opacity: 0.8;
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+        .nav-buttons {
+            gap: var(--space-sm);
+        }
+        
+        .search-container input {
+            width: 200px;
+        }
+        
+        .search-container input:focus {
+            width: 250px;
+        }
+        
+        .form-container {
+            max-width: 640px; /* 10% increase applied to responsive breakpoint too */
+        }
+    }
+
+    @media (max-width: 768px) {
+        .header-content {
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+        
+        .nav-buttons {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .search-container {
+            order: -1;
+        }
+        
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-md);
+        }
+        
+        .filters {
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        .filter-select {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .issues-grid,
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .severity-priority-grid,
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .location-group {
+            flex-direction: column;
+        }
+        
+        .form-actions {
+            flex-direction: column;
+        }
+        
+        .progress-steps {
+            overflow-x: auto;
+            justify-content: flex-start;
+            gap: var(--space-sm);
+            padding-bottom: var(--space-sm);
+        }
+        
+        .progress-step {
+            min-width: 70px; /* 10% increase applied to responsive breakpoint too */
+            flex-shrink: 0;
+        }
+        
+        /* Category Grid - Responsive adjustments */
+        .category-grid {
+            grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+        }
+    }
+
+    @media (max-width: 480px) {
+        .container {
+            padding: 0 var(--space-md);
+        }
+        
+        .glass-card {
+            padding: calc(var(--space-lg) * 1.1); /* 10% increase applied here too */
+            margin: 0 var(--space-sm);
+        }
+        
+        .form-title {
+            font-size: 1.32rem; /* 10% increase from 1.2rem */
+        }
+        
+        .form-container {
+            max-width: 100%;
+        }
+        
+        .category-grid {
+            grid-template-columns: 1fr; /* 1 column on very small screens */
+        }
+        
+        .toast {
+            left: var(--space-md);
+            right: var(--space-md);
+            max-width: none;
+            transform: translateY(-80px);
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" onclick="showView('dashboard')">
+                    <i class="fas fa-hands-helping"></i>
+                    <span>CivicSolve</span>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button class="nav-btn active" onclick="showView('report')" id="reportBtn">
+                        <i class="fas fa-plus"></i>
+                        Report Issue
+                    </button>
+                    <button class="nav-btn" onclick="showView('dashboard')" id="dashboardBtn">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search issues...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Report Issue Section -->
+            <div id="reportView" class="view-section active">
+                <div class="form-container">
+                    <!-- Form Card -->
+                    <div class="glass-card">
+                        <!-- Form Header -->
+                        <div class="form-header">
+                            <h1 class="form-title">Report Community Issue</h1>
+                            <p class="form-subtitle">Help build a better community by reporting civic issues. Your contribution makes a difference in community development.</p>
+                        </div>
+
+                        <!-- Progress Indicator -->
+                        <div class="progress-container">
+                            <div class="progress-steps">
+                                <div class="progress-bar" style="width: 20%"></div>
+                                <div class="progress-step active" data-step="1">
+                                    <div class="step-circle active">1</div>
+                                    <div class="step-label">Category</div>
+                                </div>
+                                <div class="progress-step" data-step="2">
+                                    <div class="step-circle">2</div>
+                                    <div class="step-label">Details</div>
+                                </div>
+                                <div class="progress-step" data-step="3">
+                                    <div class="step-circle">3</div>
+                                    <div class="step-label">Location</div>
+                                </div>
+                                <div class="progress-step" data-step="4">
+                                    <div class="step-circle">4</div>
+                                    <div class="step-label">Contact</div>
+                                </div>
+                                <div class="progress-step" data-step="5">
+                                    <div class="step-circle">5</div>
+                                    <div class="step-label">Review</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form -->
+                        <form id="issue-form">
+                            <!-- Step 1: Category Selection - Updated Layout -->
+                            <div class="form-step active" data-step="1">
+                                <div class="form-group required">
+                                    <label for="category">Issue Category</label>
+                                    <div class="category-grid">
+                                        <!-- First Row (4 items) -->
+                                        <div class="category-option" data-category="pothole">
+                                            <i class="fas fa-road"></i>
+                                            <span>Pothole / Road Damage</span>
+                                        </div>
+                                        <div class="category-option" data-category="streetlight">
+                                            <i class="fas fa-lightbulb"></i>
+                                            <span>Streetlight Issues</span>
+                                        </div>
+                                        <div class="category-option" data-category="garbage">
+                                            <i class="fas fa-trash"></i>
+                                            <span>Garbage Collection</span>
+                                        </div>
+                                        <div class="category-option" data-category="water">
+                                            <i class="fas fa-tint"></i>
+                                            <span>Water Supply</span>
+                                        </div>
+                                        
+                                        <!-- Second Row (4 items) -->
+                                        <div class="category-option" data-category="traffic">
+                                            <i class="fas fa-traffic-light"></i>
+                                            <span>Traffic Signal</span>
+                                        </div>
+                                        <div class="category-option" data-category="drainage">
+                                            <i class="fas fa-water"></i>
+                                            <span>Drainage Issues</span>
+                                        </div>
+                                        <div class="category-option" data-category="parks">
+                                            <i class="fas fa-tree"></i>
+                                            <span>Parks & Gardens</span>
+                                        </div>
+                                        <div class="category-option" data-category="other">
+                                            <i class="fas fa-ellipsis-h"></i>
+                                            <span>Other</span>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" id="selectedCategory" name="category" required>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Issue Details -->
+                            <div class="form-step" data-step="2">
+                                <div class="form-group required">
+                                    <label for="title">Issue Title</label>
+                                    <input 
+                                        type="text" 
+                                        id="title" 
+                                        name="title" 
+                                        class="form-input" 
+                                        placeholder="Brief title describing the issue..." 
+                                        required 
+                                        maxlength="100"
+                                    >
+                                    <div class="char-counter" id="titleCounter">0 / 100</div>
+                                </div>
+
+                                <div class="form-group required">
+                                    <label for="description">Detailed Description</label>
+                                    <textarea 
+                                        id="description" 
+                                        name="description" 
+                                        class="form-textarea" 
+                                        placeholder="Provide a detailed description of the issue, including any relevant details..." 
+                                        required 
+                                        minlength="20" 
+                                        maxlength="800"
+                                    ></textarea>
+                                    <div class="char-counter" id="descriptionCounter">0 / 800</div>
+                                </div>
+
+                                <div class="severity-priority-grid">
+                                    <div class="form-group required">
+                                        <label>Severity Level</label>
+                                        <div class="severity-options">
+                                            <div class="severity-option high" data-severity="high">
+                                                <i class="fas fa-exclamation-triangle"></i> High
+                                            </div>
+                                            <div class="severity-option medium" data-severity="medium">
+                                                <i class="fas fa-exclamation-circle"></i> Medium
+                                            </div>
+                                            <div class="severity-option low" data-severity="low">
+                                                <i class="fas fa-info-circle"></i> Low
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="selectedSeverity" name="severity" required>
+                                    </div>
+
+                                    <div class="form-group required">
+                                        <label>Priority Level</label>
+                                        <div class="priority-options">
+                                            <div class="priority-option urgent" data-priority="urgent">
+                                                <i class="fas fa-bolt"></i> Urgent
+                                            </div>
+                                            <div class="priority-option normal" data-priority="normal">
+                                                <i class="fas fa-clock"></i> Normal
+                                            </div>
+                                        </div>
+                                        <input type="hidden" id="selectedPriority" name="priority" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="photo">Photo Evidence (Optional)</label>
+                                    <div class="upload-area" id="uploadArea">
+                                        <div class="upload-icon">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                        </div>
+                                        <div class="upload-text">Click to upload or drag and drop</div>
+                                        <div class="upload-subtext">PNG, JPG up to 10MB</div>
+                                        <input type="file" id="photo" name="photo" accept="image/*" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Location -->
+                            <div class="form-step" data-step="3">
+                                <div class="form-group required">
+                                    <label for="location">Location Address</label>
+                                    <div class="location-group">
+                                        <input 
+                                            type="text" 
+                                            id="location" 
+                                            name="location" 
+                                            class="form-input" 
+                                            placeholder="Enter the exact location of the issue..." 
+                                            required
+                                        >
+                                        <button type="button" class="gps-button" id="gpsBtn">
+                                            <i class="fas fa-crosshairs"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="landmark">Nearby Landmark (Optional)</label>
+                                    <input 
+                                        type="text" 
+                                        id="landmark" 
+                                        name="landmark" 
+                                        class="form-input" 
+                                        placeholder="Any notable landmark near the issue location..."
+                                    >
+                                </div>
+
+                                <div class="form-group required">
+                                    <label for="area">Area/Neighborhood</label>
+                                    <select id="area" name="area" class="form-select" required>
+                                        <option value="">Select your area</option>
+                                        <option value="central">Central District</option>
+                                        <option value="north">North Zone</option>
+                                        <option value="south">South Zone</option>
+                                        <option value="east">East Zone</option>
+                                        <option value="west">West Zone</option>
+                                        <option value="suburban">Suburban Area</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Contact Information -->
+                            <div class="form-step" data-step="4">
+                                <div class="contact-grid">
+                                    <div class="form-group required">
+                                        <label for="name">Your Name</label>
+                                        <input 
+                                            type="text" 
+                                            id="name" 
+                                            name="name" 
+                                            class="form-input" 
+                                            placeholder="Enter your full name..." 
+                                            required
+                                            value="Rahul Sharma"
+                                        >
+                                    </div>
+
+                                    <div class="form-group required">
+                                        <label for="phone">Phone Number</label>
+                                        <input 
+                                            type="tel" 
+                                            id="phone" 
+                                            name="phone" 
+                                            class="form-input" 
+                                            placeholder="+91 XXXXX XXXXX" 
+                                            required
+                                            value="+919876543210"
+                                        >
+                                    </div>
+                                </div>
+
+                                <div class="form-group required">
+                                    <label for="email">Email Address</label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        class="form-input" 
+                                        placeholder="your.email@example.com" 
+                                        required
+                                        value="rahul.sharma@email.com"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="updates">
+                                        <input type="checkbox" id="updates" name="updates" checked>
+                                        Send me updates on this issue's resolution status
+                                    </label>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="additional">Additional Comments (Optional)</label>
+                                    <textarea 
+                                        id="additional" 
+                                        name="additional" 
+                                        class="form-textarea" 
+                                        placeholder="Any additional information or special requests..."
+                                        maxlength="300"
+                                    ></textarea>
+                                    <div class="char-counter" id="additionalCounter">0 / 300</div>
+                                </div>
+                            </div>
+
+                            <!-- Step 5: Review -->
+                            <div class="form-step" data-step="5">
+                                <h3 style="margin-bottom: 1.2rem; font-family: var(--font-display); color: var(--text-primary); text-align: center; font-size: 1rem;">Review Your Report</h3>
+                                <div class="review-section" id="reviewContent">
+                                    <!-- Review content populated by JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Form Navigation -->
+                            <div class="form-actions">
+                                <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Previous
+                                </button>
+                                <button type="button" id="nextBtn" class="btn btn-primary">
+                                    Next
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                                <button type="submit" id="submitBtn" class="btn btn-success btn-block" style="display: none;">
+                                    <span class="btn-text">Submit Report</span>
+                                    <span class="spinner" style="display: none;"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardView" class="view-section">
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" data-target="1247">0</h3>
+                            <p class="stat-label">Total Issues</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" data-target="890">0</h3>
+                            <p class="stat-label">Resolved</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" data-target="156">0</h3>
+                            <p class="stat-label">In Progress</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 class="stat-number" data-target="201">0</h3>
+                            <p class="stat-label">Open Issues</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issues Section -->
+                <div class="section-header">
+                    <h2>Community Issues</h2>
+                    <div class="filters">
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="roads">Roads</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="sanitation">Sanitation</option>
+                            <option value="parks">Parks</option>
+                            <option value="safety">Safety</option>
+                        </select>
+                        
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="open">Open</option>
+                            <option value="progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                        
+                        <select id="priorityFilter" class="filter-select">
+                            <option value="">All Priorities</option>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                            <option value="urgent">Urgent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="issues-grid" id="issuesGrid">
+                    <!-- Issues will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script>
+    // Application Data
+    const appData = {
+        issues: [
+            {
+                id: 1,
+                title: "Pothole on Main Street",
+                category: "roads",
+                location: "Main Street & 5th Ave",
+                status: "resolved",
+                priority: "high",
+                description: "Large pothole causing traffic issues and potential vehicle damage.",
+                dateReported: "2024-01-15",
+                reporter: "John Doe",
+                votes: 23,
+                comments: 5
+            },
+            {
+                id: 2,
+                title: "Broken Street Light",
+                category: "utilities",
+                location: "Park Avenue",
+                status: "progress",
+                priority: "medium",
+                description: "Street light not working for 2 weeks, creating safety concerns.",
+                dateReported: "2024-01-20",
+                reporter: "Jane Smith",
+                votes: 15,
+                comments: 3
+            },
+            {
+                id: 3,
+                title: "Overflowing Trash Bin",
+                category: "sanitation",
+                location: "Central Park Entrance",
+                status: "open",
+                priority: "medium",
+                description: "Trash bin overflowing, attracting pests and creating unsanitary conditions.",
+                dateReported: "2024-01-22",
+                reporter: "Mike Johnson",
+                votes: 8,
+                comments: 2
+            },
+            {
+                id: 4,
+                title: "Playground Equipment Damage",
+                category: "parks",
+                location: "Riverside Park",
+                status: "open",
+                priority: "urgent",
+                description: "Swing set chain broken, creating safety hazard for children.",
+                dateReported: "2024-01-23",
+                reporter: "Sarah Wilson",
+                votes: 31,
+                comments: 7
+            },
+            {
+                id: 5,
+                title: "Graffiti on Public Building",
+                category: "safety",
+                location: "City Hall",
+                status: "progress",
+                priority: "low",
+                description: "Graffiti on the east wall of city hall needs cleaning.",
+                dateReported: "2024-01-24",
+                reporter: "Tom Brown",
+                votes: 4,
+                comments: 1
+            },
+            {
+                id: 6,
+                title: "Water Main Leak",
+                category: "utilities",
+                location: "Oak Street",
+                status: "open",
+                priority: "urgent",
+                description: "Water main leak causing flooding on Oak Street.",
+                dateReported: "2024-01-25",
+                reporter: "Lisa Davis",
+                votes: 42,
+                comments: 12
+            }
+        ],
+        categories: {
+            'roads': { name: 'Roads', icon: 'fa-road', color: '#F97316' },
+            'utilities': { name: 'Utilities', icon: 'fa-bolt', color: '#7C3AED' },
+            'sanitation': { name: 'Sanitation', icon: 'fa-trash', color: '#059669' },
+            'parks': { name: 'Parks', icon: 'fa-tree', color: '#10B981' },
+            'safety': { name: 'Safety', icon: 'fa-shield-alt', color: '#DC2626' }
+        }
+    };
+
+    // Application State
+    let filteredIssues = [...appData.issues];
+    let searchTerm = '';
+    let currentView = 'report';
+    let civicSolveApp = null;
+
+    // Navigation Functions
+    function showView(view) {
+        // Hide all views
+        document.querySelectorAll('.view-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Show selected view
+        document.getElementById(view + 'View').classList.add('active');
+        
+        // Update navigation buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        if (view === 'report') {
+            document.getElementById('reportBtn').classList.add('active');
+        } else {
+            document.getElementById('dashboardBtn').classList.add('active');
+        }
+        
+        currentView = view;
+        
+        // Initialize specific view features
+        if (view === 'dashboard') {
+            animateCounters();
+            renderIssues();
+        }
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Report Form Class
+    class CivicSolveApp {
+        constructor() {
+            this.currentStep = 1;
+            this.totalSteps = 5;
+            this.selectedCategory = null;
+            this.selectedSeverity = null;
+            this.selectedPriority = null;
+            this.uploadedFile = null;
+            this.init();
+        }
+
+        init() {
+            this.setupEventListeners();
+            this.setupScrollEffects();
+            this.updateFormNavigation();
+            this.setupCharacterCounters();
+        }
+
+        setupEventListeners() {
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.addEventListener('click', (e) => this.selectCategory(e));
+            });
+
+            document.querySelectorAll('.severity-option').forEach(option => {
+                option.addEventListener('click', (e) => this.selectSeverity(e));
+            });
+
+            document.querySelectorAll('.priority-option').forEach(option => {
+                option.addEventListener('click', (e) => this.selectPriority(e));
+            });
+
+            this.setupFileUpload();
+            document.getElementById('gpsBtn').addEventListener('click', () => this.getCurrentLocation());
+            document.getElementById('nextBtn').addEventListener('click', () => this.nextStep());
+            document.getElementById('prevBtn').addEventListener('click', () => this.prevStep());
+            document.getElementById('issue-form').addEventListener('submit', (e) => this.submitForm(e));
+            this.setupInputValidation();
+        }
+
+        setupScrollEffects() {
+            const header = document.getElementById('header');
+            const scrollTop = document.getElementById('scrollTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 50) {
+                    header.classList.add('scrolled');
+                    scrollTop.classList.add('visible');
+                } else {
+                    header.classList.remove('scrolled');
+                    scrollTop.classList.remove('visible');
+                }
+            });
+
+            scrollTop.addEventListener('click', () => this.scrollToTop());
+        }
+
+        setupCharacterCounters() {
+            const inputs = [
+                { id: 'title', counterId: 'titleCounter', max: 100 },
+                { id: 'description', counterId: 'descriptionCounter', max: 800 },
+                { id: 'additional', counterId: 'additionalCounter', max: 300 }
+            ];
+
+            inputs.forEach(({ id, counterId, max }) => {
+                const input = document.getElementById(id);
+                const counter = document.getElementById(counterId);
+                
+                input.addEventListener('input', () => {
+                    const length = input.value.length;
+                    counter.textContent = `${length} / ${max}`;
+                    
+                    counter.classList.remove('warning', 'error');
+                    if (length > max * 0.9) counter.classList.add('warning');
+                    if (length >= max) counter.classList.add('error');
+                });
+            });
+        }
+
+        setupInputValidation() {
+            const phoneInput = document.getElementById('phone');
+            phoneInput.addEventListener('input', (e) => {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length > 0 && !value.startsWith('91')) {
+                    value = '91' + value;
+                }
+                if (value.length > 12) {
+                    value = value.substring(0, 12);
+                }
+                e.target.value = value.length > 0 ? '+' + value : '';
+            });
+        }
+
+        setupFileUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('photo');
+            
+            uploadArea.addEventListener('click', () => fileInput.click());
+            
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    this.handleFileUpload(files[0]);
+                }
+            });
+            
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    this.handleFileUpload(e.target.files[0]);
+                }
+            });
+        }
+
+        selectCategory(e) {
+            document.querySelectorAll('.category-option').forEach(opt => opt.classList.remove('selected'));
+            const option = e.currentTarget;
+            option.classList.add('selected');
+            this.selectedCategory = option.dataset.category;
+            document.getElementById('selectedCategory').value = this.selectedCategory;
+            setTimeout(() => this.nextStep(), 1000);
+        }
+
+        selectSeverity(e) {
+            document.querySelectorAll('.severity-option').forEach(opt => opt.classList.remove('selected'));
+            const option = e.currentTarget;
+            option.classList.add('selected');
+            this.selectedSeverity = option.dataset.severity;
+            document.getElementById('selectedSeverity').value = this.selectedSeverity;
+        }
+
+        selectPriority(e) {
+            document.querySelectorAll('.priority-option').forEach(opt => opt.classList.remove('selected'));
+            const option = e.currentTarget;
+            option.classList.add('selected');
+            this.selectedPriority = option.dataset.priority;
+            document.getElementById('selectedPriority').value = this.selectedPriority;
+        }
+
+        handleFileUpload(file) {
+            const uploadArea = document.getElementById('uploadArea');
+            const maxSize = 10 * 1024 * 1024; // 10MB
+
+            if (file.size > maxSize) {
+                this.showToast('File size must be less than 10MB', 'error');
+                return;
+            }
+
+            if (!file.type.startsWith('image/')) {
+                this.showToast('Please select an image file', 'error');
+                return;
+            }
+
+            this.uploadedFile = file;
+            uploadArea.classList.add('has-file');
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="upload-text">File uploaded: ${file.name}</div>
+                    <div class="upload-subtext">Size: ${(file.size / 1024 / 1024).toFixed(2)} MB</div>
+                    <img src="${e.target.result}" alt="Preview" class="image-preview">
+                `;
+            };
+            reader.readAsDataURL(file);
+
+            this.showToast('🖼️ Image uploaded successfully', 'success');
+        }
+
+        getCurrentLocation() {
+            const button = document.getElementById('gpsBtn');
+            const locationInput = document.getElementById('location');
+
+            if (!navigator.geolocation) {
+                this.showToast('Geolocation not supported by this browser', 'error');
+                return;
+            }
+
+            button.disabled = true;
+            button.innerHTML = '<div class="spinner"></div>';
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const addresses = [
+                        'MG Road, Sector 28, Gurugram, Haryana 122002',
+                        'Connaught Place, New Delhi, Delhi 110001',
+                        'Brigade Road, Bengaluru, Karnataka 560025',
+                        'Park Street, Kolkata, West Bengal 700016',
+                        'Marine Drive, Mumbai, Maharashtra 400020'
+                    ];
+                    
+                    locationInput.value = addresses[Math.floor(Math.random() * addresses.length)];
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fas fa-crosshairs"></i>';
+                    this.showToast('📍 Location detected successfully', 'success');
+                },
+                (error) => {
+                    button.disabled = false;
+                    button.innerHTML = '<i class="fas fa-crosshairs"></i>';
+                    this.showToast('Unable to get location', 'error');
+                },
+                { timeout: 10000 }
+            );
+        }
+
+        nextStep() {
+            if (this.currentStep < this.totalSteps && this.validateStep(this.currentStep)) {
+                this.currentStep++;
+                this.updateUI();
+                if (this.currentStep === 5) this.generateReview();
+            }
+        }
+
+        prevStep() {
+            if (this.currentStep > 1) {
+                this.currentStep--;
+                this.updateUI();
+            }
+        }
+
+        validateStep(step) {
+            switch (step) {
+                case 1:
+                    if (!this.selectedCategory) {
+                        this.showToast('Please select a category', 'error');
+                        return false;
+                    }
+                    break;
+                case 2:
+                    const title = document.getElementById('title').value.trim();
+                    const description = document.getElementById('description').value.trim();
+                    
+                    if (!title || title.length < 5) {
+                        this.showToast('Title must be at least 5 characters long', 'error');
+                        document.getElementById('title').focus();
+                        return false;
+                    }
+                    if (description.length < 20) {
+                        this.showToast('Description must be at least 20 characters long', 'error');
+                        document.getElementById('description').focus();
+                        return false;
+                    }
+                    if (!this.selectedSeverity || !this.selectedPriority) {
+                        this.showToast('Please select severity and priority levels', 'error');
+                        return false;
+                    }
+                    break;
+                case 3:
+                    const location = document.getElementById('location').value.trim();
+                    const area = document.getElementById('area').value;
+                    
+                    if (!location || location.length < 10) {
+                        this.showToast('Please provide a detailed location', 'error');
+                        document.getElementById('location').focus();
+                        return false;
+                    }
+                    if (!area) {
+                        this.showToast('Please select an area', 'error');
+                        document.getElementById('area').focus();
+                        return false;
+                    }
+                    break;
+                case 4:
+                    const name = document.getElementById('name').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    
+                    if (!name || name.length < 2) {
+                        this.showToast('Please enter a valid name', 'error');
+                        document.getElementById('name').focus();
+                        return false;
+                    }
+                    if (!phone || phone.length < 13) {
+                        this.showToast('Please enter a valid phone number', 'error');
+                        document.getElementById('phone').focus();
+                        return false;
+                    }
+                    if (!email || !email.includes('@')) {
+                        this.showToast('Please enter a valid email address', 'error');
+                        document.getElementById('email').focus();
+                        return false;
+                    }
+                    break;
+            }
+            return true;
+        }
+
+        updateUI() {
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+            document.querySelector(`[data-step="${this.currentStep}"].form-step`).classList.add('active');
+            this.updateProgress();
+            this.updateFormNavigation();
+            this.scrollToTop();
+        }
+
+        updateProgress() {
+            const progressBar = document.querySelector('.progress-bar');
+            const progressSteps = document.querySelectorAll('.progress-step');
+            const progressPercentage = (this.currentStep / this.totalSteps) * 100;
+
+            progressBar.style.width = `${progressPercentage}%`;
+
+            progressSteps.forEach((step, index) => {
+                const stepNumber = index + 1;
+                const circle = step.querySelector('.step-circle');
+                
+                step.classList.remove('active', 'completed');
+                circle.classList.remove('active', 'completed');
+
+                if (stepNumber < this.currentStep) {
+                    step.classList.add('completed');
+                    circle.classList.add('completed');
+                    circle.innerHTML = '<i class="fas fa-check"></i>';
+                } else if (stepNumber === this.currentStep) {
+                    step.classList.add('active');
+                    circle.classList.add('active');
+                    circle.innerHTML = stepNumber;
+                } else {
+                    circle.innerHTML = stepNumber;
+                }
+            });
+        }
+
+        updateFormNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            prevBtn.style.display = this.currentStep === 1 ? 'none' : 'inline-flex';
+            nextBtn.style.display = this.currentStep === this.totalSteps ? 'none' : 'inline-flex';
+            submitBtn.style.display = this.currentStep === this.totalSteps ? 'block' : 'none';
+        }
+
+        generateReview() {
+            const reviewContent = document.getElementById('reviewContent');
+            const form = document.getElementById('issue-form');
+            const formData = new FormData(form);
+
+            const categoryMap = {
+                'pothole': 'Pothole / Road Damage',
+                'streetlight': 'Streetlight Issues',
+                'garbage': 'Garbage Collection',
+                'water': 'Water Supply',
+                'traffic': 'Traffic Signal',
+                'drainage': 'Drainage Issues',
+                'parks': 'Parks & Gardens',
+                'other': 'Other'
+            };
+
+            const severityMap = {
+                'high': '🔴 High Priority',
+                'medium': '🟡 Medium Priority',
+                'low': '🟢 Low Priority'
+            };
+
+            const priorityMap = {
+                'urgent': '⚡ Urgent',
+                'normal': '🕐 Normal'
+            };
+
+            const areaMap = {
+                'central': 'Central District',
+                'north': 'North Zone',
+                'south': 'South Zone',
+                'east': 'East Zone',
+                'west': 'West Zone',
+                'suburban': 'Suburban Area'
+            };
+
+            reviewContent.innerHTML = `
+                <div class="review-item">
+                    <span class="review-label">Category:</span>
+                    <span class="review-value">${categoryMap[this.selectedCategory] || 'Not selected'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Title:</span>
+                    <span class="review-value">${formData.get('title') || 'Not provided'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Description:</span>
+                    <span class="review-value">${formData.get('description') || 'Not provided'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Severity:</span>
+                    <span class="review-value">${severityMap[this.selectedSeverity] || 'Not selected'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Priority:</span>
+                    <span class="review-value">${priorityMap[this.selectedPriority] || 'Not selected'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Location:</span>
+                    <span class="review-value">${formData.get('location') || 'Not provided'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Area:</span>
+                    <span class="review-value">${areaMap[formData.get('area')] || 'Not selected'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Reporter:</span>
+                    <span class="review-value">${formData.get('name') || 'Not provided'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Contact:</span>
+                    <span class="review-value">${formData.get('phone')} • ${formData.get('email')}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Photo:</span>
+                    <span class="review-value">${this.uploadedFile ? `📷 ${this.uploadedFile.name}` : 'Not provided'}</span>
+                </div>
+                <div class="review-item">
+                    <span class="review-label">Updates:</span>
+                    <span class="review-value">${formData.get('updates') ? '✅ Send updates' : '❌ No updates'}</span>
+                </div>
+            `;
+        }
+
+        async submitForm(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const spinner = submitBtn.querySelector('.spinner');
+
+            submitBtn.disabled = true;
+            btnText.style.display = 'none';
+            spinner.style.display = 'inline-block';
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 3000));
+                
+                                const trackingId = 'CS' + Date.now().toString().slice(-6) + Math.random().toString(36).substr(2, 4).toUpperCase();
+                
+                this.showToast(`🎉 Issue reported successfully! Tracking ID: ${trackingId}`, 'success');
+                
+                setTimeout(() => {
+                    this.showToast('📱 You will receive updates via SMS and email', 'success');
+                }, 2000);
+
+                setTimeout(() => {
+                    this.resetForm();
+                    showView('dashboard'); // Switch to dashboard after successful submission
+                }, 4000);
+
+            } catch (error) {
+                this.showToast('❌ Failed to submit report. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                btnText.style.display = 'inline';
+                spinner.style.display = 'none';
+            }
+        }
+
+        resetForm() {
+            document.getElementById('issue-form').reset();
+            this.currentStep = 1;
+            this.selectedCategory = null;
+            this.selectedSeverity = null;
+            this.selectedPriority = null;
+            this.uploadedFile = null;
+            
+            document.querySelectorAll('.category-option, .severity-option, .priority-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            const uploadArea = document.getElementById('uploadArea');
+            uploadArea.classList.remove('has-file');
+            uploadArea.innerHTML = `
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">Click to upload or drag and drop</div>
+                <div class="upload-subtext">PNG, JPG up to 10MB</div>
+            `;
+            
+            document.querySelectorAll('.char-counter').forEach(counter => {
+                counter.textContent = counter.textContent.replace(/\d+/, '0');
+                counter.classList.remove('warning', 'error');
+            });
+            
+            this.updateUI();
+        }
+
+        scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        showToast(message, type = 'success') {
+            showToast(message, type);
+        }
+    }
+
+    // Dashboard Functions
+    function setupDashboardListeners() {
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', debounce(handleSearch, 300));
+        }
+
+        // Filter controls
+        const filters = ['categoryFilter', 'statusFilter', 'priorityFilter'];
+        filters.forEach(filterId => {
+            const filter = document.getElementById(filterId);
+            if (filter) {
+                filter.addEventListener('change', handleFilter);
+            }
+        });
+    }
+
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        counters.forEach(counter => {
+            const target = parseInt(counter.dataset.target);
+            const duration = 2000; // 2 seconds
+            const step = target / (duration / 16); // 60 FPS
+            let current = 0;
+
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                counter.textContent = Math.floor(current);
+            }, 16);
+        });
+    }
+
+    function renderIssues() {
+        const issuesGrid = document.getElementById('issuesGrid');
+        if (!issuesGrid) return;
+
+        issuesGrid.innerHTML = filteredIssues.map(issue => createIssueCard(issue)).join('');
+
+        // Add stagger animation
+        const cards = issuesGrid.querySelectorAll('.issue-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 100}ms`;
+            card.style.animation = 'fadeInUp 0.6s ease-out forwards';
+        });
+    }
+
+    function createIssueCard(issue) {
+        const category = appData.categories[issue.category] || { name: 'Other', icon: 'fa-circle', color: '#6B7280' };
+        
+        return `
+            <div class="issue-card priority-${issue.priority}" data-id="${issue.id}">
+                <div class="issue-header">
+                    <div>
+                        <h4 class="issue-title">${issue.title}</h4>
+                        <div class="issue-category" style="background: ${category.color}">
+                            <i class="fas ${category.icon}"></i>
+                            ${category.name}
+                        </div>
+                    </div>
+                    <span class="status ${issue.status}">${formatStatus(issue.status)}</span>
+                </div>
+                
+                <div class="issue-meta">
+                    <span><i class="fas fa-map-marker-alt"></i> ${issue.location}</span>
+                    <span><i class="fas fa-calendar"></i> ${formatDate(issue.dateReported)}</span>
+                </div>
+                
+                <p class="issue-description">${issue.description}</p>
+                
+                <div class="issue-footer">
+                    <div class="issue-stats">
+                        <span><i class="fas fa-thumbs-up"></i> ${issue.votes}</span>
+                        <span><i class="fas fa-comments"></i> ${issue.comments}</span>
+                    </div>
+                    <div class="priority-badge priority-${issue.priority}">${issue.priority}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    // Search and Filter Functions
+    function handleSearch(e) {
+        searchTerm = e.target.value.toLowerCase();
+        applyFilters();
+    }
+
+    function handleFilter() {
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const categoryFilter = document.getElementById('categoryFilter')?.value;
+        const statusFilter = document.getElementById('statusFilter')?.value;
+        const priorityFilter = document.getElementById('priorityFilter')?.value;
+
+        filteredIssues = appData.issues.filter(issue => {
+            // Search filter
+            const matchesSearch = !searchTerm || 
+                issue.title.toLowerCase().includes(searchTerm) ||
+                issue.description.toLowerCase().includes(searchTerm) ||
+                issue.location.toLowerCase().includes(searchTerm);
+
+            // Category filter
+            const matchesCategory = !categoryFilter || issue.category === categoryFilter;
+
+            // Status filter
+            const matchesStatus = !statusFilter || issue.status === statusFilter;
+
+            // Priority filter
+            const matchesPriority = !priorityFilter || issue.priority === priorityFilter;
+
+            return matchesSearch && matchesCategory && matchesStatus && matchesPriority;
+        });
+
+        renderIssues();
+    }
+
+    // Utility Functions
+    function formatStatus(status) {
+        const statusMap = {
+            'open': 'Open',
+            'progress': 'In Progress',
+            'resolved': 'Resolved'
+        };
+        return statusMap[status] || status;
+    }
+
+    function formatDate(dateString) {
+        return new Date(dateString).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+    }
+
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Global Toast Function
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+            <span>${message}</span>
+        `;
+
+        container.appendChild(toast);
+        setTimeout(() => toast.classList.add('show'), 100);
+
+        const duration = message.includes('Tracking ID') ? 8000 : 5000;
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => {
+                if (container.contains(toast)) {
+                    container.removeChild(toast);
+                }
+            }, 300);
+        }, duration);
+    }
+
+    // Initialize Application
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Report Form
+        civicSolveApp = new CivicSolveApp();
+        
+        // Setup Dashboard Event Listeners
+        setupDashboardListeners();
+        
+        // Show Report View by default
+        showView('report');
+    });
+    </script>
+</body>
+</html>
+

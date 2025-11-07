@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicSolve - Empowering India's Civic Development</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+    :root {
+        --color-saffron: #FF9933;
+        --color-white: #FFFFFF;
+        /* === MODIFIED: Green shade is now deeper and less vibrant === */
+        --color-green: #2E6B34; 
+        --color-navy: #000080;
+        --color-gold: #FFD700;
+        --font-main: 'Inter', 'Poppins', Arial, sans-serif;
+        --box-shadow: 0 2px 8px rgba(44,62,80,0.06);
+        --ease: cubic-bezier(.4,0,.2,1);
+        --speed: 280ms;
+        --speed-fast: 150ms;
+        --speed-slow: 400ms;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    body {
+        font-family: var(--font-main);
+        color: var(--color-navy);
+        background-color: #f0f2f5; /* Clean fallback */
+        margin: 0;
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(315deg, var(--color-saffron), var(--color-white), var(--color-green), var(--color-gold));
+        background-size: 400% 400%;
+        animation: gradient-flow 18s ease-in-out infinite;
+        z-index: -1;
+    }
+
+    .cursor-aura {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(255, 153, 51, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+        z-index: 999;
+        will-change: transform;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+
+    .header {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(16px);
+        box-shadow: var(--box-shadow);
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all var(--speed) var(--ease);
+    }
+    
+    .nav-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.75rem 1rem;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        transition: transform var(--speed) var(--ease);
+    }
+    
+    .logo:hover {
+        transform: scale(1.05);
+    }
+    
+    .logo-icon i {
+        color: var(--color-saffron);
+        margin-right: 3px;
+        font-size: 1.6rem;
+        transition: color var(--speed) var(--ease), transform var(--speed-fast) var(--ease);
+    }
+    
+    .logo-icon i:hover {
+        transform: rotate(10deg) scale(1.1);
+    }
+    
+    .logo-text {
+        font-weight: 700;
+        font-size: 2rem;
+        margin-left: 0.25rem;
+        color: var(--color-navy);
+        letter-spacing: 0.06em;
+        background: linear-gradient(45deg, var(--color-navy), var(--color-green));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .nav-menu {
+        display: flex;
+        gap: 1.5rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 1rem;
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--color-navy);
+        transition: all var(--speed) var(--ease);
+        border-radius: 6px;
+        letter-spacing: 0.015em;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .nav-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 153, 51, 0.2), transparent);
+        transition: left var(--speed-slow) var(--ease);
+    }
+    
+    .nav-link:hover::before {
+        left: 100%;
+    }
+    
+    .nav-link:hover {
+        background: var(--color-saffron);
+        color: var(--color-white);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
+    }
+    
+    .hero {
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+    }
+    
+    .hero-content {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+        z-index: 2;
+        animation: fadeInUp 0.8s var(--ease) forwards;
+    }
+    
+    .hero-text {
+        flex: 1;
+        min-width: 320px;
+        padding-right: 2rem;
+    }
+    
+    .hero-title {
+        font-size: 2.7rem;
+        font-weight: 700;
+        line-height: 1.5;
+        margin-bottom: 1.25rem;
+        color: var(--color-navy);
+        letter-spacing: 0.045em;
+        animation: slideInLeft 0.8s var(--ease) 0.2s both;
+    }
+    
+    .hero-title .highlight {
+        color: var(--color-green);
+        background: linear-gradient(45deg, var(--color-gold), #ffd95a);
+        border-radius: 8px;
+        padding: 4px 12px;
+        box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3);
+        animation: pulse 2s infinite alternate;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        color: var(--color-navy);
+        letter-spacing: 0.018em;
+        animation: slideInLeft 0.8s var(--ease) 0.4s both;
+        opacity: 0.9;
+    }
+    
+    .hero-buttons {
+        display: flex;
+        gap: 1.2rem;
+        animation: slideInUp 0.8s var(--ease) 0.6s both;
+    }
+    
+    .btn {
+        font-family: var(--font-main);
+        border: none;
+        border-radius: 50px;
+        padding: 0.85rem 2rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--speed) var(--ease);
+        font-size: 1.1rem;
+        letter-spacing: 0.03em;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(5px);
+    }
+    
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+        transition: all var(--speed-slow) var(--ease);
+        transform: translate(-50%, -50%);
+        z-index: 1;
+    }
+    
+    .btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(45deg, var(--color-saffron), #ff7b00);
+        color: var(--color-white);
+        box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(45deg, var(--color-gold), var(--color-saffron));
+        color: var(--color-navy);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+    }
+    
+    .btn-secondary {
+        background: linear-gradient(45deg, var(--color-navy), #000060);
+        color: var(--color-gold);
+        box-shadow: 0 4px 15px rgba(0, 0, 128, 0.3);
+    }
+    
+    .btn-secondary:hover {
+        background: linear-gradient(45deg, var(--color-green), #1c4a21);
+        color: var(--color-white);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(19, 136, 8, 0.4);
+    }
+    
+    .hero-visual {
+        flex: 1;
+        min-width: 240px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        animation: slideInRight 0.8s var(--ease) 0.3s both;
+    }
+    
+    .hero-icons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        position: relative;
+    }
+    
+    .icon-circle {
+        background: linear-gradient(135deg, var(--color-gold), #ffd95a);
+        border: 2px solid var(--color-green);
+        border-radius: 50%;
+        padding: 1.5rem;
+        font-size: 1.9rem;
+        color: var(--color-navy);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+        transition: all var(--speed) var(--ease);
+        animation: float 4s var(--ease) infinite;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .icon-circle:hover {
+        transform: scale(1.15) rotate(-5deg);
+        box-shadow: 0 12px 35px rgba(19, 136, 8, 0.4);
+    }
+    
+    .hero-icons .icon-circle:nth-child(2) { animation-delay: .4s; }
+    .hero-icons .icon-circle:nth-child(3) { animation-delay: .8s; }
+    .hero-icons .icon-circle:nth-child(4) { animation-delay: 1.2s; }
+    
+    .about, .teamgoals, .contact, #dashboard {
+        padding: 4rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .section-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        position: relative;
+    }
+    
+    .section-header h2 {
+        font-size: 2.5rem;
+        color: var(--color-saffron);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+    
+    .section-header h2::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--color-saffron), var(--color-green));
+        border-radius: 2px;
+    }
+    
+    .section-header p {
+        color: var(--color-navy);
+        font-size: 1.18rem;
+        letter-spacing: 0.02em;
+        opacity: 0.8;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .about-content, .team-content {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+    }
+    
+    .about-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    
+    .card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        color: var(--color-navy);
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all var(--speed) var(--ease);
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 128, 0.1);
+    }
+    
+    .card:hover {
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--color-navy);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 128, 0.2);
+    }
+    
+    .card-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--color-saffron);
+        transition: all var(--speed) var(--ease);
+    }
+    
+    .card:hover .card-icon {
+        color: var(--color-saffron);
+        transform: scale(1.1) rotate(5deg);
+    }
+    
+    .card h3 {
+        font-weight: 600;
+        font-size: 1.4rem;
+        margin-bottom: 0.8rem;
+        letter-spacing: 0.02em;
+    }
+    
+    .card p {
+        line-height: 1.6;
+        opacity: 0.9;
+    }
+    
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .stat-item {
+        background: rgba(19, 136, 8, 0.85);
+        backdrop-filter: blur(12px);
+        color: var(--color-white);
+        border-radius: 16px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(19, 136, 8, 0.3);
+        transition: all var(--speed) var(--ease);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(19, 136, 8, 0.4);
+    }
+    
+    .stat-number {
+        font-weight: 700;
+        font-size: 3rem;
+        transition: all 0.6s ease-in-out;
+        margin-bottom: 0.5rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        color: var(--color-gold);
+    }
+    
+    .stat-label {
+        font-size: 1.1rem;
+        margin-top: 0.3rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+    }
+    
+    .mission-statement {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3rem;
+        align-items: center;
+    }
+    
+    .mission-text h3 {
+        color: var(--color-green);
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+    
+    .timeline-item {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        transition: all var(--speed) var(--ease);
+        overflow: hidden;
+        border: 1px solid rgba(255, 153, 51, 0.2);
+    }
+    
+    .timeline-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(255, 153, 51, 0.2);
+    }
+    
+    .timeline-marker {
+        font-size: 2.5rem;
+        color: var(--color-green);
+        background: rgba(19, 136, 8, 0.1);
+        border-radius: 50%;
+        padding: 1rem;
+        min-width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--speed) var(--ease);
+    }
+    
+    .timeline-item:hover .timeline-marker {
+        transform: scale(1.1) rotate(10deg);
+        background: rgba(19, 136, 8, 0.2);
+    }
+    
+    .progress {
+        background: linear-gradient(90deg, var(--color-saffron), var(--color-green));
+    }
+    
+    .info-icon {
+        color: var(--color-green);
+        background: rgba(19, 136, 8, 0.1);
+    }
+    
+    .info-item:hover .info-icon {
+        background: rgba(19, 136, 8, 0.2);
+    }
+    
+    .footer {
+        background: linear-gradient(135deg, var(--color-navy), #000060);
+        color: var(--color-gold);
+        padding: 3rem 0 1rem 0;
+    }
+    
+    /* (Rest of CSS is identical and omitted for brevity) */
+    .mission-text p, .timeline-content p { font-size: 1.1rem; line-height: 1.7; margin-bottom: 1rem; opacity: 0.9; }
+    .mission-points { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .mission-points .point { background: rgba(255, 255, 255, 0.8); color: var(--color-saffron); padding: 0.8rem 1.2rem; border-radius: 25px; font-weight: 500; box-shadow: 0 4px 15px rgba(255, 153, 51, 0.2); transition: all var(--speed) var(--ease); border: 2px solid rgba(255, 153, 51, 0.2); }
+    .mission-points .point:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 153, 51, 0.3); border-color: var(--color-saffron); }
+    .mission-visual { flex: 1; min-width: 250px; display: flex; align-items: center; justify-content: center; }
+    .connection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .grid-item { background: linear-gradient(135deg, var(--color-gold), #ffd95a); color: var(--color-navy); font-size: 2.2rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; height: 80px; width: 80px; box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3); transition: all var(--speed) var(--ease); cursor: pointer; }
+    .grid-item:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 12px 30px rgba(255, 215, 0, 0.4); }
+    .goals-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-top: 4rem; }
+    .timeline-content { flex: 1; }
+    .timeline-content h3 { font-weight: 700; color: var(--color-navy); font-size: 1.4rem; margin-bottom: 0.8rem; letter-spacing: 0.02em; }
+    .progress-bar { width: 100%; height: 10px; background: rgba(0, 0, 128, 0.1); border-radius: 5px; margin: 1rem 0 0.5rem 0; overflow: hidden; position: relative; }
+    .progress-label { font-size: 0.95rem; color: var(--color-navy); font-weight: 500; }
+    .contact-content { display: flex; flex-wrap: wrap; gap: 3rem; align-items: flex-start; }
+    .contact-info { flex: 1; min-width: 300px; }
+    .info-item { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 2rem; padding: 1.5rem; background: rgba(255, 255, 255, 0.8); border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); transition: all var(--speed) var(--ease); border: 1px solid rgba(255, 153, 51, 0.1); }
+    .info-item:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 153, 51, 0.2); border-color: var(--color-saffron); }
+    .info-icon { font-size: 2.2rem; padding: 0.8rem; border-radius: 50%; transition: all var(--speed) var(--ease); }
+    .info-item:hover .info-icon { transform: scale(1.1) rotate(5deg); }
+    .info-text h4 { margin: 0 0 0.5rem 0; color: var(--color-navy); font-size: 1.2rem; font-weight: 600; }
+    .info-text p { margin: 0; color: var(--color-navy); opacity: 0.8; line-height: 1.5; }
+    .social-links { display: flex; gap: 1rem; margin-top: 2rem; justify-content: center; }
+    .social-link { font-size: 1.5rem; color: var(--color-navy); padding: 0.8rem; border-radius: 50%; transition: all var(--speed) var(--ease); background: rgba(255, 255, 255, 0.8); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); text-decoration: none; }
+    .social-link:hover { background: var(--color-saffron); color: var(--color-white); transform: translateY(-3px) rotate(10deg); box-shadow: 0 8px 25px rgba(255, 153, 51, 0.3); }
+    .contact-form { flex: 1; min-width: 300px; background: rgba(255, 255, 255, 0.9); padding: 2rem; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); border: 1px solid rgba(255, 153, 51, 0.1); }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group-inline { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .form-group-inline input { flex: 1; min-width: 200px; }
+    input, textarea { width: 100%; font-family: var(--font-main); padding: 1rem 1.2rem; border-radius: 8px; border: 2px solid rgba(0, 0, 128, 0.1); font-size: 1rem; background: var(--color-white); color: var(--color-navy); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02); transition: all var(--speed) var(--ease); letter-spacing: 0.01em; box-sizing: border-box; }
+    input:focus, textarea:focus { outline: none; border-color: var(--color-saffron); box-shadow: 0 4px 15px rgba(255, 153, 51, 0.2); transform: translateY(-2px); }
+    .footer-content { display: flex; flex-wrap: wrap; gap: 3rem; margin-bottom: 2rem; position: relative; z-index: 1; }
+    .footer-logo { flex: 1; min-width: 280px; }
+    .footer-logo .logo-text { background: linear-gradient(45deg, var(--color-gold), #ffd95a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .footer-logo p { margin-top: 1rem; line-height: 1.6; opacity: 0.8; }
+    .footer-links { flex: 2; display: flex; flex-wrap: wrap; gap: 2rem; }
+    .link-group { flex: 1; min-width: 150px; }
+    .link-group h4 { font-size: 1.2rem; color: var(--color-saffron); margin-bottom: 1rem; font-weight: 600; letter-spacing: 0.02em; }
+    .link-group a { color: var(--color-gold); text-decoration: none; margin-bottom: 0.8rem; display: block; transition: all var(--speed) var(--ease); padding: 0.2rem 0; position: relative; opacity: 0.8; }
+    .link-group a:hover { color: var(--color-white); opacity: 1; transform: translateX(8px); }
+    .footer-bottom { text-align: center; font-size: 1rem; color: var(--color-gold); padding-top: 2rem; border-top: 1px solid rgba(255, 215, 0, 0.2); opacity: 0.8; }
+    @keyframes gradient-flow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
+    .scroll-animate { opacity: 0; transform: translateY(30px); transition: all 0.8s var(--ease); }
+    .scroll-animate.animate { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) { .nav-wrapper { flex-direction: column; gap: 1rem; padding: 1rem; } .nav-menu { order: 2; width: 100%; justify-content: center; } .hero-content { flex-direction: column; text-align: center; } .hero-text { padding-right: 0; } .hero-icons { grid-template-columns: repeat(4, 1fr); gap: 1rem; } .about-cards, .stats-section, .goals-timeline { grid-template-columns: 1fr; } .mission-statement { flex-direction: column; text-align: center; } .contact-content { flex-direction: column; } .footer-content { flex-direction: column; } .footer-links { flex-direction: column; } }
+    @media (max-width: 600px) { .hero-title { font-size: 2.2rem; } .section-header h2 { font-size: 2rem; } .hero-buttons { flex-direction: column; align-items: center; } .btn { width: 100%; max-width: 280px; } }
+    </style>
+</head>
+<body>
+    <header class="header"> <div class="container"> <div class="nav-wrapper"> <div class="logo"> <div class="logo-icon"> <i class="fas fa-hands-helping"></i> <i class="fas fa-seedling"></i> </div> <span class="logo-text">CivicSolve</span> </div> <nav class="nav-menu"> <a href="#about" class="nav-link">About</a> <a href="#dashboard" class="nav-link">Dashboard</a> <a href="#teamgoals" class="nav-link">Team & Goals</a> <a href="#contact" class="nav-link">Contact</a> </nav> </div> </div> </header>
+    <section class="hero"> <div class="container"> <div class="hero-content"> <div class="hero-text"> <h1 class="hero-title">Empowering India's <span class="highlight">Civic Development</span></h1> <p class="hero-subtitle">Join the movement to transform communities through technology, unity, and collaborative governance. Together, we build a stronger, more connected India.</p> <div class="hero-buttons"> <a href="#contact" class="btn btn-primary"> <i class="fas fa-rocket"></i> Get Started </a> <a href="#about" class="btn btn-secondary"> <i class="fas fa-play-circle"></i> Learn More </a> </div> </div> <div class="hero-visual"> <div class="hero-icons"> <div class="icon-circle"><i class="fas fa-users"></i></div> <div class="icon-circle"><i class="fas fa-lightbulb"></i></div> <div class="icon-circle"><i class="fas fa-chart-line"></i></div> <div class="icon-circle"><i class="fas fa-cogs"></i></div> </div> </div> </div> </div> </section>
+    <section id="about" class="about scroll-animate"> <div class="container"> <div class="section-header scroll-animate"> <h2>About CivicSolve</h2> <p>Bridging the gap between citizens and governance through innovative technology solutions</p> </div> <div class="about-content"> <div class="about-cards"> <div class="card scroll-animate"> <div class="card-icon"><i class="fas fa-bullseye"></i></div> <h3>Our Purpose</h3> <p>To create a transparent, efficient platform that connects citizens with local governance, enabling real-time problem reporting and collaborative solutions.</p> </div> <div class="card scroll-animate"> <div class="card-icon"><i class="fas fa-chart-bar"></i></div> <h3>Our Impact</h3> <p>Over 50,000 civic issues resolved, 200+ communities connected, and partnerships with 15 state governments across India.</p> </div> <div class="card scroll-animate"> <div class="card-icon"><i class="fas fa-globe-asia"></i></div> <h3>Our Reach</h3> <p>Serving communities across 28 states and union territories, with real-time tracking and resolution of civic challenges.</p> </div> </div> <div class="stats-section scroll-animate"> <div class="stat-item"><div class="stat-number" data-target="50000">0</div><div class="stat-label">Issues Resolved</div></div> <div class="stat-item"><div class="stat-number" data-target="200">0</div><div class="stat-label">Communities Connected</div></div> <div class="stat-item"><div class="stat-number" data-target="15">0</div><div class="stat-label">Government Partnerships</div></div> <div class="stat-item"><div class="stat-number" data-target="28">0</div><div class="stat-label">States Covered</div></div> </div> </div> </div> </section>
+    <section id="dashboard" class="dashboard"> <div class="container"> <div class="section-header scroll-animate"> <h2>Live Dashboard</h2> <p>Real-time insights into civic engagement across the nation. (Dashboard coming soon)</p> </div> </div> </section>
+    <section id="teamgoals" class="teamgoals scroll-animate"> <div class="container"> <div class="section-header scroll-animate"> <h2>Our Mission & Goals</h2> <p>Tech leaders, policy experts, and grassroots changemakers uniting for India's civic progress</p> </div> <div class="team-content"> <div class="mission-statement scroll-animate"> <div class="mission-text"> <h3>Our Mission</h3> <p>We believe in the power of grassroots development combined with cutting-edge technology. Our team brings together expertise from technology, public policy, community development, and civic administration to create solutions that truly serve India's diverse communities.</p> <div class="mission-points"> <div class="point"><i class="fas fa-check-circle"></i> <span>Technology for Social Good</span></div> <div class="point"><i class="fas fa-check-circle"></i> <span>Community-Centered Approach</span></div> <div class="point"><i class="fas fa-check-circle"></i> <span>Transparent Governance</span></div> </div> </div> <div class="mission-visual"> <div class="connection-grid"> <div class="grid-item"><i class="fas fa-laptop-code"></i></div> <div class="grid-item"><i class="fas fa-users"></i></div> <div class="grid-item"><i class="fas fa-building"></i></div> <div class="grid-item"><i class="fas fa-handshake"></i></div> </div> </div> </div> </div> <div class="goals-timeline"> <div class="timeline-item scroll-animate"> <div class="timeline-marker"><i class="fas fa-mobile-alt"></i></div> <div class="timeline-content"> <h3>Digital Accessibility</h3> <p>Make civic engagement accessible to every Indian citizen through mobile-first design and multilingual support across 22 official languages.</p> <div class="progress-bar"><div class="progress" style="width: 75%"></div></div> <span class="progress-label">75% Complete</span> </div> </div> <div class="timeline-item scroll-animate"> <div class="timeline-marker"><i class="fas fa-network-wired"></i></div> <div class="timeline-content"> <h3>Government Integration</h3> <p>Establish partnerships with all state governments and integrate with existing governance systems for seamless issue resolution.</p> <div class="progress-bar"><div class="progress" style="width: 54%"></div></div> <span class="progress-label">15 of 28 States</span> </div> </div> <div class="timeline-item scroll-animate"> <div class="timeline-marker"><i class="fas fa-chart-line"></i></div> <div class="timeline-content"> <h3>Impact Measurement</h3> <p>Implement AI-driven analytics to measure real community impact and optimize resource allocation for maximum civic benefit.</p> <div class="progress-bar"><div class="progress" style="width: 60%"></div></div> <span class="progress-label">60% Complete</span> </div> </div> <div class="timeline-item scroll-animate"> <div class="timeline-marker"><i class="fas fa-graduation-cap"></i></div> <div class="timeline-content"> <h3>Civic Education</h3> <p>Launch comprehensive civic education programs to empower citizens with knowledge about their rights and responsibilities.</p> <div class="progress-bar"><div class="progress" style="width: 40%"></div></div> <span class="progress-label">Planning Phase</span> </div> </div> </div> </div> </section>
+    <section id="contact" class="contact scroll-animate"> <div class="container"> <div class="section-header scroll-animate"> <h2>Contact Us</h2> <p>Get in touch to learn more about CivicSolve or to partner with us</p> </div> <div class="contact-content"> <div class="contact-info"> <div class="info-item scroll-animate"> <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div> <div class="info-text"> <h4>Headquarters</h4> <p>Innovation Hub, Cyber City<br>Gurugram, Haryana 122002</p> </div> </div> <div class="info-item scroll-animate"> <div class="info-icon"><i class="fas fa-phone"></i></div> <div class="info-text"> <h4>Phone</h4> <p>+91 11 4000 5000</p> </div> </div> <div class="info-item scroll-animate"> <div class="info-icon"><i class="fas fa-envelope"></i></div> <div class="info-text"> <h4>Email</h4> <p>hello@civicsolve.in</p> </div> </div> <div class="social-links scroll-animate"> <a href="#" class="social-link"><i class="fab fa-twitter"></i></a> <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a> <a href="#" class="social-link"><i class="fab fa-facebook"></i></a> <a href="#" class="social-link"><i class="fab fa-instagram"></i></a> </div> </div> <form class="contact-form scroll-animate"> <div class="form-group form-group-inline"> <input type="text" name="name" placeholder="Your Name" required> <input type="email" name="email" placeholder="Your Email" required> </div> <div class="form-group"> <input type="text" name="subject" placeholder="Subject" required> </div> <div class="form-group"> <textarea name="message" placeholder="Your Message" rows="5" required></textarea> </div> <button type="submit" class="btn btn-primary"> <i class="fas fa-paper-plane"></i> Send Message </button> </form> </div> </div> </section>
+    <footer class="footer"> <div class="container"> <div class="footer-content"> <div class="footer-logo"> <div class="logo"> <div class="logo-icon"><i class="fas fa-hands-helping"></i><i class="fas fa-seedling"></i></div> <span class="logo-text">CivicSolve</span> </div> <p>Empowering India's civic development through technology and community engagement.</p> </div> <div class="footer-links"> <div class="link-group"> <h4>Platform</h4> <a href="#">Features</a> <a href="#">How it Works</a> <a href="#">Success Stories</a> <a href="#">API Documentation</a> </div> <div class="link-group"> <h4>Company</h4> <a href="#">About Us</a> <a href="#">Careers</a> <a href="#">Press</a> <a href="#">Partners</a> </div> <div class="link-group"> <h4>Resources</h4> <a href="#">Blog</a> <a href="#">Help Center</a> <a href="#">Privacy Policy</a> <a href="#">Terms of Service</a> </div> </div> </div> <div class="footer-bottom"> <p>&copy; 2025 CivicSolve. All rights reserved. Made with ❤️ for India.</p> </div> </div> </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // === Initialize Cursor Aura ===
+        const aura = document.createElement('div');
+        aura.className = 'cursor-aura';
+        document.body.appendChild(aura);
+
+        window.addEventListener('mousemove', (e) => {
+            requestAnimationFrame(() => {
+                aura.style.left = e.clientX + 'px';
+                aura.style.top = e.clientY + 'px';
+            });
+        });
+        
+        // === Scroll-triggered animations using Intersection Observer ===
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    // Animate progress bars
+                    const progressBars = entry.target.querySelectorAll('.progress');
+                    progressBars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => { bar.style.width = width; }, 200);
+                    });
+                    scrollObserver.unobserve(entry.target); // Animate only once
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            scrollObserver.observe(el);
+        });
+        
+        // === Counter Animation with Intersection Observer ===
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        function animateCounter(el) {
+            const target = +el.dataset.target;
+            const duration = 2000;
+            let current = 0;
+            const increment = target / (duration / 16);
+
+            function updateCount() {
+                current += increment;
+                if (current < target) {
+                    el.textContent = Math.ceil(current).toLocaleString('en-IN');
+                    requestAnimationFrame(updateCount);
+                } else {
+                    el.textContent = target.toLocaleString('en-IN');
+                }
+            }
+            requestAnimationFrame(updateCount);
+        }
+        
+        document.querySelectorAll('.stat-number').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+        
+        // === Header scroll effect ===
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.pageYOffset > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.85)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.7)';
+                header.style.backdropFilter = 'blur(16px)';
+            }
+        }, { passive: true });
+        
+        // === Smooth scroll for navigation links ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    });
+    </script>
+</body>
+</html>

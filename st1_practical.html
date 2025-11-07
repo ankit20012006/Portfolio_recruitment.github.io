@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Online Bookstore</title>
+  <style>
+    /* Basic page styling */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #343a40;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #222;
+      font-size: 1.8em;
+    }
+
+    /* Search bar */
+    .search-container {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .search-container input {
+      width: 70%;
+      padding: 10px;
+      font-size: 1em;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+    }
+
+    .search-container input:focus {
+      border-color: #007bff;
+      outline: none;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    .book-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .book {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .book:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .book h3 {
+      margin-top: 0;
+      color: #007bff;
+      font-size: 1.3em;
+    }
+
+    .book p {
+      margin: 8px 0;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+      font-size: 0.9em;
+    }
+
+    footer a {
+      color: #ffc107;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Welcome to My Bookstore</h1>
+    <p>Discover your next favorite story</p>
+  </header>
+
+  <main>
+    <h2>Available Books</h2>
+
+    <!-- 🔍 Search Bar -->
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Search books by title or author...">
+    </div>
+
+    <section class="book-list" id="bookList">
+      <div class="book">
+        <h3>The Great Gatsby</h3>
+        <p><strong>Author:</strong> F. Scott Fitzgerald</p>
+        <p>A classic novel set in the Jazz Age that explores themes of wealth, love, and betrayal.</p>
+      </div>
+
+      <div class="book">
+        <h3>To Kill a Mockingbird</h3>
+        <p><strong>Author:</strong> Harper Lee</p>
+        <p>A powerful story about racial injustice and childhood in the Deep South.</p>
+      </div>
+
+      <div class="book">
+        <h3>1984</h3>
+        <p><strong>Author:</strong> George Orwell</p>
+        <p>A dystopian novel depicting a totalitarian regime that uses surveillance to control its citizens.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>📩 Contact us at <a href="mailto:bookstore@example.com">bookstore@example.com</a></p>
+  </footer>
+
+  <script>
+    // 🔍 Search filter logic
+    const searchInput = document.getElementById('searchInput');
+    const books = document.querySelectorAll('.book');
+
+    searchInput.addEventListener('keyup', () => {
+      const query = searchInput.value.toLowerCase();
+
+      books.forEach(book => {
+        const title = book.querySelector('h3').textContent.toLowerCase();
+        const author = book.querySelector('p strong').nextSibling.textContent.toLowerCase();
+
+        if (title.includes(query) || author.includes(query)) {
+          book.style.display = 'block';
+        } else {
+          book.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121212; /* Very dark background */
+            color: #e0e0e0; /* Light gray text for readability */
+            margin: 20px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #1e1e1e; /* Slightly lighter dark for the form */
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #17d7a0; /* Bright cyan accent color */
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; 
+        }
+        
+        td {
+            padding: 12px;
+            vertical-align: top;
+            color: #c0c0c0;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            width: 30%;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444;
+            background-color: #2d2d2d;
+            color: #e0e0e0;
+            border-radius: 5px;
+            box-sizing: border-box; 
+            font-size: 16px;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #17d7a0; 
+            outline: none;
+            box-shadow: 0 0 5px rgba(23, 215, 160, 0.3);
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+           margin-right: 5px;
+        }
+
+        .button-container {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="submit"] {
+            background-color: #17d7a0; 
+            color: #121212; /* Dark text for contrast */
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1cebb5;
+            box-shadow: 0 0 10px rgba(23, 215, 160, 0.5);
+        }
+
+        input[type="reset"] {
+            background-color: #444; /* Muted gray for secondary button */
+            color: #e0e0e0;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #555;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <form action="#" method="post">
+        <h2>Student Registration Form</h2>
+        <table>
+            <tr>
+                <td>Full Name:</td>
+                <td><input type="text" name="fullname" placeholder="Enter your full name" required></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="email" placeholder="Enter your email" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+            <tr>
+                <td>Confirm Password:</td>
+                <td><input type="password" name="confirm_password" required></td>
+            </tr>
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="gender" value="Male"> Male
+                    <input type="radio" name="gender" value="Female"> Female
+                    <input type="radio" name="gender" value="Other"> Other
+                </td>
+            </tr>
+            <tr>
+                <td>Hobbies:</td>
+                <td>
+                    <input type="checkbox" name="hobbies[]" value="Reading"> Reading<br>
+                    <input type="checkbox" name="hobbies[]" value="Music"> Music<br>
+                    <input type="checkbox" name="hobbies[]" value="Sports"> Sports<br>
+                    <input type="checkbox" name="hobbies[]" value="Singing"> Singing<br>
+                </td>
+            </tr>
+            <tr>
+                <td>Course:</td>
+                <td>
+                    <select name="course" required>
+                        <option value="">--Select Course--</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="BBA">BBA</option>
+                        <option value="MBA">MBA</option>
+                        <option value="BCA">BCA</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Address:</td>
+                <td><textarea name="address" rows="4" placeholder="Enter your address"></textarea></td>
+            </tr>
+            <tr>
+                <td colspan="2" class="button-container">
+                    <input type="submit" value="Register">
+                    <input type="reset" value="Reset">
+                </td>
+            </tr>
+        </table>
+    </form>
+    <footer>
+        <p>2025 @ Ankit Dwivedi</p>
+    </footer>
+</body>
+</html>
